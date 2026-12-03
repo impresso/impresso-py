@@ -117,6 +117,7 @@ class ContentItemsResource(Resource):
             client=self._api_client,
             id=id,
             include_embeddings=include_embeddings,
+            include_user_access_rights=True,
         )
         raise_for_error(result)
 
