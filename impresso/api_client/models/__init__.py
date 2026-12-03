@@ -67,6 +67,7 @@ from .content_item_text_radio_bulletin import ContentItemTextRadioBulletin
 from .content_item_text_table import ContentItemTextTable
 from .content_item_text_weather import ContentItemTextWeather
 from .content_item_topic import ContentItemTopic
+from .content_item_user_access_rights import ContentItemUserAccessRights
 from .data_provider import DataProvider
 from .data_provider_names_item import DataProviderNamesItem
 from .entity import Entity
@@ -332,6 +333,7 @@ __all__ = (
     "ContentItemTextTable",
     "ContentItemTextWeather",
     "ContentItemTopic",
+    "ContentItemUserAccessRights",
     "DataProvider",
     "DataProviderNamesItem",
     "Entity",

@@ -264,6 +264,7 @@ class SearchResource(Resource):
             offset=offset if offset is not None else UNSET,
             include_embeddings=include_embeddings if include_embeddings else UNSET,
             include_transcript=include_transcript if include_transcript else UNSET,
+            include_user_access_rights=True,
         )
         raise_for_error(result)
         return SearchDataContainer(

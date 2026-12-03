@@ -19,6 +19,7 @@ def _get_kwargs(
     filters: Union[List["Filter"], Unset, str] = UNSET,
     include_embeddings: Union[Unset, bool] = UNSET,
     include_transcript: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
     limit: Union[Unset, int] = UNSET,
     offset: Union[Unset, int] = UNSET,
 ) -> Dict[str, Any]:
@@ -48,6 +49,8 @@ def _get_kwargs(
     params["include_embeddings"] = include_embeddings
 
     params["include_transcript"] = include_transcript
+
+    params["include_user_access_rights"] = include_user_access_rights
 
     params["limit"] = limit
 
@@ -128,6 +131,7 @@ def sync_detailed(
     filters: Union[List["Filter"], Unset, str] = UNSET,
     include_embeddings: Union[Unset, bool] = UNSET,
     include_transcript: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
     limit: Union[Unset, int] = UNSET,
     offset: Union[Unset, int] = UNSET,
 ) -> Response[Union[Error, SearchBaseFindResponse]]:
@@ -139,6 +143,7 @@ def sync_detailed(
         filters (Union[List['Filter'], Unset, str]):
         include_embeddings (Union[Unset, bool]):
         include_transcript (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
         limit (Union[Unset, int]):
         offset (Union[Unset, int]):
 
@@ -156,6 +161,7 @@ def sync_detailed(
         filters=filters,
         include_embeddings=include_embeddings,
         include_transcript=include_transcript,
+        include_user_access_rights=include_user_access_rights,
         limit=limit,
         offset=offset,
     )
@@ -175,6 +181,7 @@ def sync(
     filters: Union[List["Filter"], Unset, str] = UNSET,
     include_embeddings: Union[Unset, bool] = UNSET,
     include_transcript: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
     limit: Union[Unset, int] = UNSET,
     offset: Union[Unset, int] = UNSET,
 ) -> Optional[Union[Error, SearchBaseFindResponse]]:
@@ -186,6 +193,7 @@ def sync(
         filters (Union[List['Filter'], Unset, str]):
         include_embeddings (Union[Unset, bool]):
         include_transcript (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
         limit (Union[Unset, int]):
         offset (Union[Unset, int]):
 
@@ -204,6 +212,7 @@ def sync(
         filters=filters,
         include_embeddings=include_embeddings,
         include_transcript=include_transcript,
+        include_user_access_rights=include_user_access_rights,
         limit=limit,
         offset=offset,
     ).parsed
@@ -217,6 +226,7 @@ async def asyncio_detailed(
     filters: Union[List["Filter"], Unset, str] = UNSET,
     include_embeddings: Union[Unset, bool] = UNSET,
     include_transcript: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
     limit: Union[Unset, int] = UNSET,
     offset: Union[Unset, int] = UNSET,
 ) -> Response[Union[Error, SearchBaseFindResponse]]:
@@ -228,6 +238,7 @@ async def asyncio_detailed(
         filters (Union[List['Filter'], Unset, str]):
         include_embeddings (Union[Unset, bool]):
         include_transcript (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
         limit (Union[Unset, int]):
         offset (Union[Unset, int]):
 
@@ -245,6 +256,7 @@ async def asyncio_detailed(
         filters=filters,
         include_embeddings=include_embeddings,
         include_transcript=include_transcript,
+        include_user_access_rights=include_user_access_rights,
         limit=limit,
         offset=offset,
     )
@@ -262,6 +274,7 @@ async def asyncio(
     filters: Union[List["Filter"], Unset, str] = UNSET,
     include_embeddings: Union[Unset, bool] = UNSET,
     include_transcript: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
     limit: Union[Unset, int] = UNSET,
     offset: Union[Unset, int] = UNSET,
 ) -> Optional[Union[Error, SearchBaseFindResponse]]:
@@ -273,6 +286,7 @@ async def asyncio(
         filters (Union[List['Filter'], Unset, str]):
         include_embeddings (Union[Unset, bool]):
         include_transcript (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
         limit (Union[Unset, int]):
         offset (Union[Unset, int]):
 
@@ -292,6 +306,7 @@ async def asyncio(
             filters=filters,
             include_embeddings=include_embeddings,
             include_transcript=include_transcript,
+            include_user_access_rights=include_user_access_rights,
             limit=limit,
             offset=offset,
         )

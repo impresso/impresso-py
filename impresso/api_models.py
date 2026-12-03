@@ -589,31 +589,6 @@ class ContentItemAccessBitmaps(BaseModel):
     ]
 
 
-class ContentItemAccessRights(BaseModel):
-    dataDomain: Annotated[
-        Literal['pbl', 'prt'],
-        Field(
-            description="Rights data domain. (e.g., 'pbl' for public, 'prt' for private)"
-        ),
-    ]
-    dataDomainLabel: Annotated[
-        Optional[str],
-        Field(None, description='Human-readable label for the dataDomain code.'),
-    ]
-    copyright: Annotated[
-        Literal['pbl', 'und', 'nkn', 'euo', 'unk', 'in_cpy'],
-        Field(description='Copyright status.'),
-    ]
-    copyrightLabel: Annotated[
-        Optional[str],
-        Field(None, description='Human-readable label for the copyright code.'),
-    ]
-    accessBitmaps: Annotated[
-        Optional[ContentItemAccessBitmaps],
-        Field(None, description='Access bitmaps for different functionalities.'),
-    ]
-
-
 class ContentItemAudioLocator(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -668,6 +643,13 @@ class ContentItemMention(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
+    id: Annotated[
+        Optional[str],
+        Field(None, description='The unique identifier of the entity mention'),
+    ]
+    entityId: Annotated[
+        Optional[str], Field(None, description='The unique identifier of the entity')
+    ]
     surfaceForm: Annotated[
         Optional[str],
         Field(None, description='The surface form (label) of the entity mention'),
@@ -855,6 +837,30 @@ class ContentItemTopic(BaseModel):
         Field(
             None,
             description='Language code of the topic, following ISO 639-1 standards.',
+        ),
+    ]
+
+
+class ContentItemUserAccessRights(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    explore: Annotated[
+        bool,
+        Field(
+            description='Whether the current user can explore this content item (metadata and search results context) in the web application.'
+        ),
+    ]
+    getTranscript: Annotated[
+        bool,
+        Field(
+            description='Whether the current user can download the transcript (title and content) of this content item.'
+        ),
+    ]
+    getImages: Annotated[
+        bool,
+        Field(
+            description='Whether the current user can download the images (facsimile, IIIF thumbnails and regions) of this content item.'
         ),
     ]
 
@@ -1565,52 +1571,6 @@ class EntityDetails(BaseModel):
     )
 
 
-class Image(BaseModel):
-    model_config = ConfigDict(
-        extra='forbid',
-    )
-    id: Annotated[str, Field(description='The unique identifier of the image')]
-    caption: Annotated[Optional[str], Field(None, description='Image caption')]
-    issueId: Annotated[
-        str,
-        Field(
-            description='The unique identifier of the issue that the image belongs to.'
-        ),
-    ]
-    contentItemId: Annotated[
-        Optional[str],
-        Field(
-            None,
-            description='The unique identifier of the content item that the image belongs to.',
-        ),
-    ]
-    previewUrl: Annotated[AnyUrl, Field(description='The URL of the image preview')]
-    pageNumbers: Annotated[
-        Optional[Sequence[int]],
-        Field(
-            None, description='The page numbers of the issue that the image belongs to.'
-        ),
-    ]
-    imageTypes: Optional[ImageTypes] = None
-    mediaSourceRef: Annotated[
-        MediaSourceRef, Field(description='The media source of the image')
-    ]
-    date: Annotated[
-        date,
-        Field(
-            description='The date of the image or the date of the issue that the image belongs to.'
-        ),
-    ]
-    embeddings: Annotated[
-        Optional[Sequence[str]],
-        Field(
-            None,
-            description='Precomputed embeddings for the image in the format: <model_type>:<base64_embedding_vector>.',
-        ),
-    ]
-    access: Optional[ContentItemAccessRights] = None
-
-
 class Topic(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -1638,6 +1598,38 @@ class Year(BaseModel):
     id: Annotated[int, Field(description='Numeric representation of the year')]
     values: Optional[YearWeights] = None
     refs: Optional[YearWeights] = None
+
+
+class ContentItemAccessRights(BaseModel):
+    dataDomain: Annotated[
+        Literal['pbl', 'prt'],
+        Field(
+            description="Rights data domain. (e.g., 'pbl' for public, 'prt' for private)"
+        ),
+    ]
+    dataDomainLabel: Annotated[
+        Optional[str],
+        Field(None, description='Human-readable label for the dataDomain code.'),
+    ]
+    copyright: Annotated[
+        Literal['pbl', 'und', 'nkn', 'euo', 'unk', 'in_cpy'],
+        Field(description='Copyright status.'),
+    ]
+    copyrightLabel: Annotated[
+        Optional[str],
+        Field(None, description='Human-readable label for the copyright code.'),
+    ]
+    accessBitmaps: Annotated[
+        Optional[ContentItemAccessBitmaps],
+        Field(None, description='Access bitmaps for different functionalities.'),
+    ]
+    userAccessRights: Annotated[
+        Optional[ContentItemUserAccessRights],
+        Field(
+            None,
+            description='Effective access rights of the currently authenticated user for this content item.',
+        ),
+    ]
 
 
 class ContentItemAudio(BaseModel):
@@ -1780,6 +1772,52 @@ class ContentItemText(BaseModel):
     ]
     content: Annotated[Optional[str], Field(None, description='Full text content')]
     matches: Optional[Sequence[ContentItemTextMatch]] = None
+
+
+class Image(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: Annotated[str, Field(description='The unique identifier of the image')]
+    caption: Annotated[Optional[str], Field(None, description='Image caption')]
+    issueId: Annotated[
+        str,
+        Field(
+            description='The unique identifier of the issue that the image belongs to.'
+        ),
+    ]
+    contentItemId: Annotated[
+        Optional[str],
+        Field(
+            None,
+            description='The unique identifier of the content item that the image belongs to.',
+        ),
+    ]
+    previewUrl: Annotated[AnyUrl, Field(description='The URL of the image preview')]
+    pageNumbers: Annotated[
+        Optional[Sequence[int]],
+        Field(
+            None, description='The page numbers of the issue that the image belongs to.'
+        ),
+    ]
+    imageTypes: Optional[ImageTypes] = None
+    mediaSourceRef: Annotated[
+        MediaSourceRef, Field(description='The media source of the image')
+    ]
+    date: Annotated[
+        date,
+        Field(
+            description='The date of the image or the date of the issue that the image belongs to.'
+        ),
+    ]
+    embeddings: Annotated[
+        Optional[Sequence[str]],
+        Field(
+            None,
+            description='Precomputed embeddings for the image in the format: <model_type>:<base64_embedding_vector>.',
+        ),
+    ]
+    access: Optional[ContentItemAccessRights] = None
 
 
 class SearchFacetBucket(BaseModel):
