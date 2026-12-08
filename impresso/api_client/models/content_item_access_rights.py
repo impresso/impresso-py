@@ -9,6 +9,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.content_item_access_bitmaps import ContentItemAccessBitmaps
+    from ..models.content_item_user_access_rights import ContentItemUserAccessRights
 
 
 T = TypeVar("T", bound="ContentItemAccessRights")
@@ -24,6 +25,8 @@ class ContentItemAccessRights:
         data_domain_label (Union[Unset, str]): Human-readable label for the dataDomain code.
         copyright_label (Union[Unset, str]): Human-readable label for the copyright code.
         access_bitmaps (Union[Unset, ContentItemAccessBitmaps]): Content item access bitmaps
+        user_access_rights (Union[Unset, ContentItemUserAccessRights]): Effective access rights of the currently
+            authenticated user for a content item.
     """
 
     data_domain: ContentItemAccessRightsDataDomain
@@ -31,6 +34,7 @@ class ContentItemAccessRights:
     data_domain_label: Union[Unset, str] = UNSET
     copyright_label: Union[Unset, str] = UNSET
     access_bitmaps: Union[Unset, "ContentItemAccessBitmaps"] = UNSET
+    user_access_rights: Union[Unset, "ContentItemUserAccessRights"] = UNSET
     additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -46,6 +50,10 @@ class ContentItemAccessRights:
         if not isinstance(self.access_bitmaps, Unset):
             access_bitmaps = self.access_bitmaps.to_dict()
 
+        user_access_rights: Union[Unset, Dict[str, Any]] = UNSET
+        if not isinstance(self.user_access_rights, Unset):
+            user_access_rights = self.user_access_rights.to_dict()
+
         field_dict: Dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -60,12 +68,15 @@ class ContentItemAccessRights:
             field_dict["copyrightLabel"] = copyright_label
         if access_bitmaps is not UNSET:
             field_dict["accessBitmaps"] = access_bitmaps
+        if user_access_rights is not UNSET:
+            field_dict["userAccessRights"] = user_access_rights
 
         return field_dict
 
     @classmethod
     def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
         from ..models.content_item_access_bitmaps import ContentItemAccessBitmaps
+        from ..models.content_item_user_access_rights import ContentItemUserAccessRights
 
         d = src_dict.copy()
         data_domain = ContentItemAccessRightsDataDomain(d.pop("dataDomain"))
@@ -83,12 +94,20 @@ class ContentItemAccessRights:
         else:
             access_bitmaps = ContentItemAccessBitmaps.from_dict(_access_bitmaps)
 
+        _user_access_rights = d.pop("userAccessRights", UNSET)
+        user_access_rights: Union[Unset, ContentItemUserAccessRights]
+        if isinstance(_user_access_rights, Unset):
+            user_access_rights = UNSET
+        else:
+            user_access_rights = ContentItemUserAccessRights.from_dict(_user_access_rights)
+
         content_item_access_rights = cls(
             data_domain=data_domain,
             copyright_=copyright_,
             data_domain_label=data_domain_label,
             copyright_label=copyright_label,
             access_bitmaps=access_bitmaps,
+            user_access_rights=user_access_rights,
         )
 
         content_item_access_rights.additional_properties = d

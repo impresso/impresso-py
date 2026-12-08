@@ -14,10 +14,13 @@ def _get_kwargs(
     id: str,
     *,
     include_embeddings: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
 ) -> Dict[str, Any]:
     params: Dict[str, Any] = {}
 
     params["include_embeddings"] = include_embeddings
+
+    params["include_user_access_rights"] = include_user_access_rights
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -91,12 +94,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     include_embeddings: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
 ) -> Response[Union[ContentItem, Error]]:
     """Get a content item by its ID
 
     Args:
         id (str):
         include_embeddings (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,6 +114,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
         include_embeddings=include_embeddings,
+        include_user_access_rights=include_user_access_rights,
     )
 
     response = client.get_httpx_client().request(
@@ -123,12 +129,14 @@ def sync(
     *,
     client: AuthenticatedClient,
     include_embeddings: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
 ) -> Optional[Union[ContentItem, Error]]:
     """Get a content item by its ID
 
     Args:
         id (str):
         include_embeddings (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -142,6 +150,7 @@ def sync(
         id=id,
         client=client,
         include_embeddings=include_embeddings,
+        include_user_access_rights=include_user_access_rights,
     ).parsed
 
 
@@ -150,12 +159,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     include_embeddings: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
 ) -> Response[Union[ContentItem, Error]]:
     """Get a content item by its ID
 
     Args:
         id (str):
         include_embeddings (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,6 +179,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
         include_embeddings=include_embeddings,
+        include_user_access_rights=include_user_access_rights,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -180,12 +192,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     include_embeddings: Union[Unset, bool] = UNSET,
+    include_user_access_rights: Union[Unset, bool] = False,
 ) -> Optional[Union[ContentItem, Error]]:
     """Get a content item by its ID
 
     Args:
         id (str):
         include_embeddings (Union[Unset, bool]):
+        include_user_access_rights (Union[Unset, bool]):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -200,5 +214,6 @@ async def asyncio(
             id=id,
             client=client,
             include_embeddings=include_embeddings,
+            include_user_access_rights=include_user_access_rights,
         )
     ).parsed
