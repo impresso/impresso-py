@@ -17,7 +17,7 @@ The Impresso python library can be installed using `pip`:
 pip install impresso
 ```
 
-The library requires Python version `3.10` or higher. It also depends on several packages commonly found in Jupyter environments, such as `matplotlib` and `pandas`.
+The library requires Python version `3.11` or higher. It also depends on several packages commonly found in Jupyter environments, such as `matplotlib` and `pandas`.
 
 ## At a glance
 

@@ -1,10 +1,13 @@
 import asyncio
+import json
 
 import pytest
 import httpx
 
-from impresso.api_client import Client
+from impresso.api_client import AuthenticatedClient, Client
 from impresso.api_client.api.reference_data import get_data_sources_csv_export
+from impresso.api_client.api.topics import get_topic
+from impresso.api_client.models.error import Error
 from impresso.util.retry import AsyncRetryingClient, RetryingClient
 
 
@@ -46,6 +49,21 @@ def _disable_sync_sleep(client: Client) -> list[float]:
     assert isinstance(httpx_client, RetryingClient)
     httpx_client._sleep = delays.append
     return delays
+
+
+def test_generated_client_parses_422_response():
+    client, requests = _client_with_responses(
+        [_response(422, b'{"type":"error","title":"Invalid topic","status":422}')]
+    )
+    authenticated = AuthenticatedClient(base_url="https://example.test", token="test")
+    authenticated.set_httpx_client(client.get_httpx_client())
+
+    result = get_topic.sync_detailed("invalid", client=authenticated)
+
+    assert result.status_code == 422
+    assert isinstance(result.parsed, Error)
+    assert result.parsed.title == "Invalid topic"
+    assert len(requests) == 1
 
 
 async def _disable_async_sleep(client: Client) -> list[float]:
@@ -290,7 +308,9 @@ def test_retries_post_request_with_json_body(monkeypatch: pytest.MonkeyPatch):
     response = client.get_httpx_client().post("/collections", json={"name": "demo"})
 
     assert response.status_code == 200
-    assert bodies == [b'{"name": "demo"}', b'{"name": "demo"}']
+    original_body, retry_body = bodies
+    assert json.loads(original_body) == {"name": "demo"}
+    assert retry_body == original_body
     assert delays == [1.0]
 
 

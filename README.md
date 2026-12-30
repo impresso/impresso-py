@@ -45,7 +45,7 @@ poetry run mypy impresso tests
 
 ### OpenAPI client generation
 
-The OpenAPI client is generated using the OpenAPI Generator. Pydantic models from the OpenAPI spec are generated too. The following command generates both the client code and the pydantic models. Make sure the Public API is running on `localhost`.:
+Run the Public API on `localhost:3030`, then generate the OpenAPI client and Pydantic models with the following command. The first run installs the pinned OpenAPI generator in its own Poetry environment.
 
 ```shell
 poetry run generate-client

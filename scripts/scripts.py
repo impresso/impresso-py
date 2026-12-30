@@ -14,8 +14,10 @@ def generate_data_models():
 
 
 def generate_api_client():
-    generate_openapi_client()
-    generate_data_models()
+    status = generate_openapi_client()
+    if status:
+        return status
+    return generate_data_models()
 
 
 def generate_protobuf():
