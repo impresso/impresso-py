@@ -1,5 +1,6 @@
 poetry run datamodel-codegen \
   --url http://localhost:3030/swagger.json \
+  --allow-private-network \
   --input-file-type openapi \
   --output impresso/api_models.py \
   --disable-timestamp \
