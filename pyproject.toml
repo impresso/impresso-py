@@ -10,7 +10,6 @@ classifiers = [
   "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
 ]
 description = "A Library to interact with the Impresso API"
@@ -31,34 +30,37 @@ build-backend = "poetry.core.masonry.api"
 requires = ["poetry-core>=1.0.0"]
 
 [tool.poetry.dependencies]
-PyJWT = "^2.8.0"
-PyYAML = "^6.0.2"
-attrs = "^23.2.0"
+PyJWT = "^2.15.0"
+PyYAML = "^6.0.5"
+attrs = ">=23.2.0,<27"
 httpx = "^0.27.0"
-matplotlib = "^3.7.0"
-pandas = "^2.1.0"
-pandas-stubs = "^2.2.1.240316"
-protobuf = "^6.32.1"
-pydantic = "^2.6.4"
-python = "^3.10.0 || ^3.11.0 || ^3.12.0"
-python-dateutil = "^2.8.0"
-types-PyYAML = "^6.0.12.20240311"
-types-protobuf = "^5.27.0.20240626"
+matplotlib = "^3.11.2"
+pandas = ">=2.1.0,<4"
+pandas-stubs = ">=2.2.1.240316,<4"
+protobuf = ">=6.32.1,<8"
+pydantic = "^2.14.4"
+python = "^3.11"
+python-dateutil = "^2.9.0"
+types-PyYAML = "^6.0.12.20241230"
+types-protobuf = ">=7.37.0.20261227,<8"
 
 [tool.poetry.group.dev.dependencies]
-black = "24.3.0"
-datamodel-code-generator = "0.25.6"
-flake8 = "7.0.0"
-mypy = "1.9.0"
+black = "26.12.0"
+# Keep the forked OpenAPI generator's Typer 0.12 CLI compatible with Click.
+click = "<8.2"
+datamodel-code-generator = "0.118.0"
+flake8 = "7.5.0"
+mypy = "2.5.0"
 # openapi-python-client = "0.19.1"
 # Waiting for a PR to be accepted. Meanwhile update with:
 openapi-python-client = { git = "https://github.com/theorm/openapi-python-client.git#name=openapi-python-client", branch = "develop" }
-pytest = "8.1.1"
+pytest = "9.2.0"
+types-python-dateutil = "^2.9.0"
 
 [tool.poetry.group.docs.dependencies]
 mkdocs = "1.6.1"
-mkdocs-material = "9.5.45"
-mkdocstrings = { version = "0.27.0", extras = ["python"] }
+mkdocs-material = "9.8.3"
+mkdocstrings = { version = "1.0.8", extras = ["python"] }
 
 [tool.mypy]
 exclude = ["impresso/api_client", "impresso/protobuf"]

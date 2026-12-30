@@ -1,9 +1,9 @@
-"""Re-apply the retry wiring to the generated `impresso/api_client/client.py`.
+"""Keep the generated API client compatible with the project's runtime.
 
 `openapi-python-client` regenerates `impresso/api_client` from scratch, which
 wipes any manual edits. This script is run at the end of
-`scripts/generate_openapi_client.sh` so the generated clients keep using the
-retrying httpx clients from `impresso.util.retry`.
+`scripts/generate_openapi_client.sh` to restore retry support and use HTTP
+status names available on all supported Python versions.
 """
 
 import sys
@@ -40,6 +40,16 @@ def main() -> int:
 
     CLIENT_FILE.write_text(source)
     print(f"Patched {CLIENT_FILE} to use the retrying httpx clients.")
+
+    # Generators running on Python 3.13+ can emit the newer name for HTTP 422.
+    for endpoint in (CLIENT_FILE.parent / "api").rglob("*.py"):
+        source = endpoint.read_text(encoding="utf-8")
+        compatible = source.replace(
+            "HTTPStatus.UNPROCESSABLE_CONTENT", "HTTPStatus.UNPROCESSABLE_ENTITY"
+        )
+        if compatible != source:
+            endpoint.write_text(compatible, encoding="utf-8")
+
     return 0
 
 
