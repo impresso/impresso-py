@@ -43,6 +43,23 @@ poetry run flake8 impresso tests
 poetry run mypy impresso tests
 ```
 
+### Run Documentation
+
+If you want to write or update the documentation (the content published on Read the Docs), edit the Markdown files in the `docs/` folder and then run the commands below to check your changes locally.
+
+```shell
+poetry install --with docs
+poetry run mkdocs serve
+```
+
+Open the local URL shown in the terminal (usually `http://127.0.0.1:8000`) to preview the documentation and verify that pages render correctly.
+
+To run a build check (the same type of check used for publication), use:
+
+```shell
+poetry run mkdocs build
+```
+
 ### OpenAPI client generation
 
 Run the Public API on `localhost:3030`, then generate the OpenAPI client and Pydantic models with the following command. The first run installs the pinned OpenAPI generator in its own Poetry environment.
