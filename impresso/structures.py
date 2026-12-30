@@ -39,9 +39,10 @@ class TermSet(set[T], Generic[T]):
         self._precision = "exact"
 
     def __invert__(self):
-        new_instance = AND(list(self))
+        new_instance = self.__class__(list(self))
         new_instance.inverted = not self.inverted
-        new_instance.chain = self.chain
+        new_instance.chain = list(self.chain)
+        new_instance._precision = self._precision
         return new_instance
 
     def __and__(self, other: Any) -> "TermSet[T]":
@@ -52,6 +53,7 @@ class TermSet(set[T], Generic[T]):
         new_instance.chain = other.chain + [self]
         new_instance.chain.extend(self.chain)
         new_instance.inverted = other.inverted
+        new_instance._precision = other._precision
         return new_instance
 
     @property

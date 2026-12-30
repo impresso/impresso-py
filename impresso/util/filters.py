@@ -119,6 +119,7 @@ def and_or_filter(
                 q=list([QItem(converter(i)) for i in chain_item]),
                 op=chain_item.op,
                 context="exclude" if chain_item.inverted else "include",
+                precision=chain_item.precision,
                 daterange=None,
                 uids=None,
             )
