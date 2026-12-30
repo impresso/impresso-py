@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 import pytest
 import httpx
@@ -307,7 +308,9 @@ def test_retries_post_request_with_json_body(monkeypatch: pytest.MonkeyPatch):
     response = client.get_httpx_client().post("/collections", json={"name": "demo"})
 
     assert response.status_code == 200
-    assert bodies == [b'{"name": "demo"}', b'{"name": "demo"}']
+    original_body, retry_body = bodies
+    assert json.loads(original_body) == {"name": "demo"}
+    assert retry_body == original_body
     assert delays == [1.0]
 
 

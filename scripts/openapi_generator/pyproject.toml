@@ -1,0 +1,12 @@
+[tool.poetry]
+name = "impresso-openapi-generator"
+version = "0.0.0"
+description = "Dependencies for generating the Impresso OpenAPI client"
+authors = ["Impresso"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+# The fork supports parameters whose schema is defined under application/json content.
+openapi-python-client = { git = "https://github.com/theorm/openapi-python-client.git", rev = "b9ca6d25ec7b4565472ab3d2c7886eaa334dc62c" }
+# The fork's Typer 0.12 CLI requires Click below 8.2.
+click = "<8.2"
